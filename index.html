@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>DREAMTREES — каталог литых ёлок</title>
+<meta name="description" content="Литые искусственные ёлки DREAMTREES: каталог с фото и ценами, подбор высоты, заказ у менеджера.">
+<meta property="og:title" content="DREAMTREES — каталог литых ёлок">
+<meta property="og:description" content="Фото, цены, подбор высоты и заказ в пару касаний.">
+<meta property="og:image" content="og.jpg">
+<meta name="theme-color" content="#0F3319">
+<link rel="icon" href="logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{
+  --forest:#0F3319; --deep:#071A0D; --needle:#1E5A2E; --lime:#C6F51F; --frost:#F4F7EC;
+  --moss:#9FB39A; --glow:#FFD27A; --line:rgba(244,247,236,.12);
+  --r-lg:26px; --r-md:18px; --r-sm:12px;
+  --safe-b:env(safe-area-inset-bottom,0px);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--deep);color:var(--frost);font-family:Manrope,system-ui,sans-serif;font-size:16px;line-height:1.5}
+body{min-height:100vh;background:radial-gradient(120% 60% at 0% 0%,#1E5A2E 0%,#0F3319 38%,#071A0D 75%) fixed}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--lime);outline-offset:3px;border-radius:8px}
+img{display:block;max-width:100%}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px calc(110px + var(--safe-b))}
+
+/* top */
+.top{display:flex;align-items:center;gap:12px;padding:18px 0 8px}
+.top img{width:44px;height:44px;border-radius:50%;box-shadow:0 0 0 3px rgba(198,245,31,.55)}
+.top .brand{font-family:Unbounded;font-weight:700;font-size:17px;letter-spacing:1px}
+.top .brand span{display:block;font-family:Manrope;font-weight:600;font-size:12px;color:var(--moss);letter-spacing:.2px}
+h1{font-family:Unbounded;font-weight:900;font-size:clamp(32px,9.5vw,54px);line-height:1.04;letter-spacing:-2px;margin:22px 0 8px}
+.lead{color:var(--moss);font-weight:600;max-width:36ch}
+
+/* search */
+.search{position:sticky;top:0;z-index:5;margin:18px -18px 0;padding:10px 18px;background:linear-gradient(var(--deep) 70%,rgba(7,26,13,0))}
+.search label{display:flex;align-items:center;gap:10px;height:50px;padding:0 16px;border-radius:var(--r-md);background:rgba(244,247,236,.07);border:1px solid var(--line)}
+.search input{flex:1;min-width:0;background:none;border:0;outline:0;font-weight:600}
+.search input::placeholder{color:var(--moss)}
+
+/* sections */
+.secs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(150px,1fr);gap:10px;overflow-x:auto;margin:6px -18px 0;padding:4px 18px 6px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.secs::-webkit-scrollbar{display:none}
+.sec{position:relative;height:150px;border-radius:var(--r-md);overflow:hidden;text-align:left;scroll-snap-align:start;border:2px solid transparent;transition:border-color .2s}
+.sec img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sec::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,26,13,0) 30%,rgba(7,26,13,.92))}
+.sec .cap{position:absolute;left:12px;right:10px;bottom:11px;z-index:1;display:flex;flex-direction:column;gap:4px}
+.sec b{font-family:Unbounded;font-weight:700;font-size:14px;line-height:1.15}
+.sec small{font-size:12px;font-weight:700;color:var(--lime);line-height:1.25}
+.sec[aria-pressed=true]{border-color:var(--lime)}
+
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
+.chip{height:38px;padding:0 15px;border-radius:999px;border:1px solid var(--line);background:rgba(244,247,236,.05);font-weight:700;font-size:14px}
+.chip[aria-pressed=true]{background:var(--lime);color:var(--forest);border-color:var(--lime)}
+.count{color:var(--moss);font-size:14px;font-weight:600;margin:14px 0 10px}
+
+/* grid */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tree{position:relative;border-radius:var(--r-md);overflow:hidden;background:rgba(244,247,236,.04)}
+.tree .open{display:block;width:100%;text-align:left}
+.tree .ph{aspect-ratio:4/5;overflow:hidden;background:var(--needle)}
+.tree .ph img{width:100%;height:100%;object-fit:cover}
+.tree .info{padding:10px 12px 14px}
+.tree .nm{font-family:Unbounded;font-weight:700;font-size:13.5px;line-height:1.22;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere}
+.tree .tp{font-size:12.5px;color:var(--moss);font-weight:600;margin-top:2px}
+.tree .pr{margin-top:8px;font-weight:800;font-size:15px}
+.tree .pr small{font-weight:600;color:var(--moss);font-size:12px}
+.badge{position:absolute;top:10px;left:10px;padding:5px 10px;border-radius:999px;background:var(--glow);color:#3A2200;font-weight:800;font-size:12px;pointer-events:none}
+.fav{position:absolute;top:8px;right:8px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(7,26,13,.55);backdrop-filter:blur(6px)}
+.fav svg,.sq svg{width:20px;height:20px;fill:none;stroke:var(--frost);stroke-width:2}
+.fav[aria-pressed=true] svg,.sq[aria-pressed=true] svg{fill:var(--lime);stroke:var(--lime)}
+.empty{padding:40px 10px;text-align:center;color:var(--moss);font-weight:600;grid-column:1/-1}
+.empty .btn{margin-top:16px}
+
+/* tab bar */
+.tabs{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + var(--safe-b));z-index:20;display:flex;gap:4px;padding:6px;border-radius:999px;background:rgba(15,51,25,.88);backdrop-filter:blur(14px);border:1px solid var(--line);box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.tab{height:46px;padding:0 15px;border-radius:999px;font-weight:800;font-size:14px;color:var(--moss);display:flex;align-items:center;gap:8px;white-space:nowrap}
+.tab[aria-current=page]{background:var(--lime);color:var(--forest)}
+.tab i{font-style:normal;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--glow);color:#3A2200;font-size:12px;display:grid;place-items:center}
+
+/* sheet */
+.sheet{position:fixed;inset:0;z-index:40;display:none}
+.sheet.open{display:block}
+.sheet .bg{position:absolute;inset:0;background:rgba(3,10,5,.82);opacity:0;transition:opacity .25s}
+.sheet.show .bg{opacity:1}
+.panel{position:absolute;left:0;right:0;bottom:0;max-width:760px;margin:0 auto;height:94vh;overflow-y:auto;border-radius:var(--r-lg) var(--r-lg) 0 0;background:var(--deep);transform:translateY(100%);transition:transform .32s cubic-bezier(.2,.8,.2,1);overscroll-behavior:contain}
+.sheet.show .panel{transform:none}
+.close{position:sticky;top:12px;float:right;margin:12px 12px -54px 0;z-index:3;width:42px;height:42px;border-radius:50%;background:rgba(7,26,13,.65);backdrop-filter:blur(6px);display:grid;place-items:center;font-size:24px;line-height:1}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;aspect-ratio:4/5;max-height:62vh;background:var(--needle)}
+.gal::-webkit-scrollbar{display:none}
+.gal img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:center}
+.dots{display:flex;justify-content:center;gap:6px;margin-top:-22px;position:relative;z-index:2;height:22px}
+.dots b{width:6px;height:6px;border-radius:50%;background:rgba(244,247,236,.5);transition:width .2s}
+.dots b.on{width:18px;border-radius:3px;background:var(--lime)}
+.body{padding:20px 20px calc(130px + var(--safe-b))}
+.body h2{font-family:Unbounded;font-weight:900;font-size:30px;line-height:1.05;letter-spacing:-1px}
+.body .kind{color:var(--lime);font-weight:700;margin-top:6px}
+.body .sub{font-size:18px;font-weight:700;margin-top:14px;line-height:1.35}
+.body p{color:#D6E2CD;margin-top:12px;max-width:62ch}
+.body h3{font-family:Unbounded;font-weight:700;font-size:15px;margin:26px 0 10px}
+.feats{list-style:none;display:grid;gap:8px}
+.feats li{display:flex;gap:10px;font-weight:600}
+.feats li::before{content:"";flex:0 0 18px;height:18px;margin-top:3px;border-radius:50%;background:var(--lime) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M6 12.5l4 4 8-9' fill='none' stroke='%230F3319' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/></svg>") center/12px no-repeat}
+.heights{display:flex;flex-wrap:wrap;gap:8px}
+.h{min-width:64px;height:46px;padding:0 12px;border-radius:var(--r-sm);border:1px solid var(--line);background:rgba(244,247,236,.05);font-weight:800}
+.h[aria-pressed=true]{background:var(--lime);color:var(--forest);border-color:var(--lime)}
+.price{font-family:Unbounded;font-weight:900;font-size:30px;margin-top:16px;letter-spacing:-.5px}
+.price small{font-family:Manrope;font-size:15px;font-weight:700;color:var(--moss);letter-spacing:0}
+.links{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.ghost{height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:8px}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:45;max-width:760px;margin:0 auto;padding:22px 16px calc(12px + var(--safe-b));display:flex;gap:10px;background:linear-gradient(rgba(7,26,13,0),var(--deep) 35%)}
+.cta{flex:1;height:56px;border-radius:var(--r-md);background:var(--lime);color:var(--forest);font-weight:800;font-size:16px}
+.sq{width:56px;height:56px;border-radius:var(--r-md);border:1px solid var(--line);display:grid;place-items:center;background:var(--deep)}
+.sq svg{width:24px;height:24px}
+
+/* picker */
+.pick{display:grid;grid-template-columns:110px 1fr;gap:20px;align-items:end;margin-top:22px;padding:22px 20px 20px;border-radius:var(--r-lg);background:rgba(244,247,236,.05);border:1px solid var(--line)}
+.room{position:relative;height:260px;border-left:2px solid var(--line);border-bottom:2px solid var(--line)}
+.ceil{position:absolute;left:-2px;right:-8px;height:3px;border-radius:2px;background:var(--frost);transition:bottom .3s cubic-bezier(.2,.8,.2,1)}
+.silo{position:absolute;bottom:0;left:50%;transform:translateX(-50%);aspect-ratio:3/5;transition:height .3s cubic-bezier(.2,.8,.2,1)}
+.silo svg{width:100%;height:100%;overflow:visible}
+.gap{position:absolute;right:-2px;width:2px;background:repeating-linear-gradient(var(--lime) 0 4px,transparent 4px 8px);transition:.3s cubic-bezier(.2,.8,.2,1)}
+.gap span{position:absolute;right:8px;top:50%;transform:translateY(-50%);font-size:11px;font-weight:800;color:var(--lime);white-space:nowrap}
+.ctrl label{display:block;font-weight:700;color:var(--moss);margin-bottom:6px}
+.ctrl .v{font-family:Unbounded;font-weight:900;font-size:42px;line-height:1}
+.ctrl .v small{font-size:16px;color:var(--moss);font-family:Manrope;font-weight:700}
+.ctrl input[type=range]{width:100%;margin:18px 0 6px;accent-color:var(--lime);height:28px}
+.ctrl .res{font-weight:700;margin-top:8px}
+.ctrl .res b{color:var(--lime);white-space:nowrap}
+
+/* favorites / compare */
+.frow{display:grid;grid-template-columns:84px 1fr auto;gap:14px;align-items:center;padding:10px;border-radius:var(--r-md);background:rgba(244,247,236,.05);margin-bottom:10px}
+.frow img{width:84px;height:104px;object-fit:cover;border-radius:var(--r-sm)}
+.frow .nm{font-family:Unbounded;font-weight:700;font-size:15px}
+.frow .tp{font-size:13px;color:var(--moss);font-weight:600}
+.frow .ghost{height:34px;margin-top:8px}
+.check{width:32px;height:32px;border-radius:9px;border:2px solid var(--moss);display:grid;place-items:center}
+.check[aria-pressed=true]{background:var(--lime);border-color:var(--lime)}
+.check[aria-pressed=true]::after{content:"";width:12px;height:7px;border:3px solid var(--forest);border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.btn{height:50px;padding:0 20px;border-radius:var(--r-md);font-weight:800;background:var(--lime);color:var(--forest)}
+.btn.alt{background:rgba(244,247,236,.08);color:var(--frost);border:1px solid var(--line)}
+.btn:disabled{opacity:.4;cursor:default}
+.cmp{overflow-x:auto;margin:18px -20px 0;padding:0 20px}
+.cmp table{border-collapse:collapse}
+.cmp th,.cmp td{padding:10px 8px;vertical-align:top;text-align:left;border-bottom:1px solid var(--line);font-size:14px}
+.cmp td{min-width:140px;width:33%}
+.cmp th{font-weight:700;color:var(--moss);min-width:78px;position:sticky;left:-20px;background:var(--deep)}
+.cmp img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r-sm)}
+.cmp .nm{font-family:Unbounded;font-weight:700;margin-top:6px}
+.cmp .best{color:var(--lime);font-weight:800}
+.toast{position:fixed;left:50%;bottom:calc(92px + var(--safe-b));transform:translate(-50%,20px);opacity:0;z-index:60;padding:12px 18px;border-radius:999px;background:var(--frost);color:var(--forest);font-weight:800;font-size:14px;transition:.25s;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (min-width:700px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top">
+    <img src="logo.jpg" alt="">
+    <div class="brand">DREAMTREES<span>Литые искусственные ёлки</span></div>
+  </header>
+
+  <section id="v-cat">
+    <h1>Ёлки, которые выглядят как живые</h1>
+    <p class="lead">Выберите модель и высоту — менеджер получит готовое сообщение с заказом.</p>
+    <div class="search"><label><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9FB39A" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Найти ёлку по названию" autocomplete="off" aria-label="Поиск по названию"></label></div>
+    <div class="secs" id="secs" role="group" aria-label="Разделы"></div>
+    <div class="chips" role="group" aria-label="Фильтры">
+      <button class="chip" id="f-hit" aria-pressed="false">Только хиты</button>
+      <button class="chip" id="f-sort" aria-pressed="false">Сначала дешевле</button>
+    </div>
+    <div class="count" id="count"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="v-pick" hidden>
+    <h1>Какая высота подойдёт</h1>
+    <p class="lead">Укажите высоту потолка. Оставляем 25 см под макушку и звезду.</p>
+    <div class="pick">
+      <div class="room" aria-hidden="true">
+        <div class="ceil" id="ceil"></div>
+        <div class="gap" id="gap"><span id="gapLbl"></span></div>
+        <div class="silo" id="silo"><svg viewBox="0 0 60 100"><path d="M30 3 L44 30 L37 30 L51 56 L42 56 L57 86 L3 86 L18 56 L9 56 L23 30 L16 30 Z" fill="#1E5A2E" stroke="#C6F51F" stroke-width="2.2" stroke-linejoin="round"/><circle cx="24" cy="44" r="2" fill="#FFD27A"/><circle cx="36" cy="62" r="2" fill="#FFD27A"/><circle cx="20" cy="74" r="2" fill="#FFD27A"/><circle cx="41" cy="78" r="2" fill="#FFD27A"/><circle cx="31" cy="36" r="2" fill="#FFD27A"/><rect x="26" y="86" width="8" height="13" fill="#C6F51F"/></svg></div>
+      </div>
+      <div class="ctrl">
+        <label for="ceilR">Высота потолка</label>
+        <div class="v" id="ceilV"></div>
+        <input id="ceilR" type="range" min="2.2" max="4" step="0.05" value="2.7">
+        <div class="res" id="pickRes" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="chips" id="pickTypes" role="group" aria-label="Тип ёлки"></div>
+    <div class="count" id="pickCount"></div>
+    <div class="grid" id="pickGrid"></div>
+  </section>
+
+  <section id="v-fav" hidden>
+    <h1>Избранное</h1>
+    <p class="lead">Отметьте две или три ёлки, чтобы сравнить цены, или отправьте весь список менеджеру.</p>
+    <div class="actions">
+      <button class="btn" id="cmpBtn" disabled>Сравнить</button>
+      <button class="btn alt" id="sendFav">Отправить менеджеру</button>
+    </div>
+    <div id="favList"></div>
+  </section>
+</main>
+
+<nav class="tabs" aria-label="Разделы приложения">
+  <button class="tab" data-v="cat" aria-current="page">Каталог</button>
+  <button class="tab" data-v="pick">Высота</button>
+  <button class="tab" data-v="fav">Избранное <i id="favN" hidden></i></button>
+</nav>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="bg" data-close></div>
+  <div class="panel" id="panel"></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const TG = window.Telegram && window.Telegram.WebApp;
+const inTG = !!(TG && TG.initData);
+if (inTG) { TG.ready(); TG.expand(); try { TG.setHeaderColor('#0F3319'); TG.setBackgroundColor('#071A0D'); } catch (e) {} }
+const haptic = () => { try { inTG && TG.HapticFeedback.selectionChanged(); } catch (e) {} };
+
+const SECS = [
+  {id:'green', name:'Зелёные'}, {id:'garland', name:'С гирляндой'},
+  {id:'snow', name:'Заснежённые'}, {id:'snowgarland', name:'Снег и гирлянда'}];
+const H = s => parseFloat(s.replace(',', '.'));
+const fmt = n => n.toLocaleString('ru-RU').replace(/\s/g, ' ') + ' сум';
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const $ = s => document.querySelector(s);
+const plural = (n,a,b,c) => { const m=n%10,k=n%100; return m===1&&k!==11?a:(m>=2&&m<=4&&(k<12||k>14)?b:c); };
+
+let D, T = [];
+const state = {sec:null, q:'', hit:false, cheap:false, ceil:2.7, pickType:null};
+let fav = []; try { fav = JSON.parse(localStorage.getItem('dt_fav') || '[]'); } catch (e) {}
+let cmpSel = [];
+
+function openLink(url) {
+  if (inTG && url.startsWith('https://t.me/')) TG.openTelegramLink(url);
+  else window.open(url, '_blank', 'noopener');
+}
+const toManager = text => openLink(`https://t.me/${D.manager}?text=${encodeURIComponent(text)}`);
+function toast(t) { const el=$('#toast'); el.textContent=t; el.classList.add('on'); clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove('on'),1800); }
+const minPrice = t => t.prices.length ? t.prices[0][1] : Infinity;
+const kind = t => SECS.find(s=>s.id===t.type).name;
+const kindLow = t => kind(t).toLowerCase();
+const priceAt = (t,h) => (t.prices.find(p=>p[0]===h)||[])[1];
+const heart = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-9.2-8.6C1.2 8.2 3.3 4.5 6.9 4.5c2 0 3.4 1.1 5.1 3 1.7-1.9 3.1-3 5.1-3 3.6 0 5.7 3.7 4.1 6.9C19 15.6 12 20 12 20z"/></svg>';
+
+function card(t, h) {
+  const price = t.pricesPending ? 'Цену подскажет менеджер'
+    : h ? `${fmt(priceAt(t,h))} <small>за ${h} м</small>` : `<small>от</small> ${fmt(minPrice(t))}`;
+  return `<div class="tree">
+    <button class="open" data-id="${t.id}" data-h="${h||''}" aria-label="${esc(t.name)}, ${kindLow(t)}">
+      <div class="ph"><img src="${t.thumb}" alt="" loading="lazy" decoding="async"></div>
+      <div class="info"><div class="nm">${esc(t.name)}</div><div class="tp">${kind(t)}</div><div class="pr">${price}</div></div>
+    </button>
+    ${t.hit ? '<span class="badge">Хит</span>' : ''}
+    <button class="fav" data-fav="${t.id}" aria-pressed="${fav.includes(t.id)}" aria-label="Избранное: ${esc(t.name)}">${heart}</button>
+  </div>`;
+}
+
+function renderSecs() {
+  $('#secs').innerHTML = SECS.map(s => {
+    const list = T.filter(t=>t.type===s.id);
+    const cover = (list.find(t=>t.hit) || list[0] || {}).thumb || '';
+    const from = Math.min(...list.map(minPrice));
+    return `<button class="sec" data-sec="${s.id}" aria-pressed="${state.sec===s.id}">
+      <img src="${cover}" alt="" loading="lazy"><span class="cap"><b>${s.name}</b><small>${list.length} ${plural(list.length,'модель','модели','моделей')} · от ${Math.round(from/1000)} тыс.</small></span></button>`;
+  }).join('');
+}
+
+function renderCat() {
+  const list = T.filter(t => (!state.sec || t.type===state.sec) && (!state.hit || t.hit) &&
+    (!state.q || t.name.toLowerCase().includes(state.q)));
+  list.sort(state.cheap ? (a,b)=>minPrice(a)-minPrice(b) : (a,b)=>(b.hit-a.hit) || a.name.localeCompare(b.name,'ru'));
+  const n = list.length;
+  $('#count').textContent = n ? `${n} ${plural(n,'ёлка','ёлки','ёлок')}` : '';
+  $('#grid').innerHTML = n ? list.map(t=>card(t)).join('')
+    : `<div class="empty">Таких ёлок нет. Проверьте название или снимите фильтры.<br><button class="btn alt" id="reset">Показать все ёлки</button></div>`;
+}
+
+function renderPick() {
+  const c = state.ceil, maxTree = c - 0.25;
+  const heights = [...new Set(T.flatMap(t=>t.prices.map(p=>p[0])))].sort((a,b)=>H(a)-H(b));
+  const best = heights.filter(h=>H(h) <= maxTree + 1e-9).pop();
+  const scale = 260 / 4.1, th = best ? H(best) : 0;
+  $('#ceilV').innerHTML = `${c.toFixed(2).replace('.',',')} <small>м</small>`;
+  $('#ceil').style.bottom = (c*scale) + 'px';
+  $('#silo').style.height = (th*scale) + 'px';
+  $('#gap').style.bottom = (th*scale) + 'px';
+  $('#gap').style.height = Math.max(0,(c-th)*scale) + 'px';
+  $('#gapLbl').textContent = best ? `${Math.round((c-th)*100)} см` : '';
+  $('#pickRes').innerHTML = best ? `Подойдёт ёлка <b>${best} м</b>` : 'Для такого потолка ёлок нет: самая низкая — 1,5 м';
+  $('#pickTypes').innerHTML = [{id:null,name:'Все'}].concat(SECS)
+    .map(s=>`<button class="chip" data-pt="${s.id||''}" aria-pressed="${state.pickType===s.id}">${s.name}</button>`).join('');
+  const list = best ? T.filter(t=>(!state.pickType || t.type===state.pickType) && priceAt(t,best))
+    .sort((a,b)=>priceAt(a,best)-priceAt(b,best)) : [];
+  $('#pickCount').textContent = list.length ? `${list.length} ${plural(list.length,'ёлка','ёлки','ёлок')} высотой ${best} м, сначала дешевле` : '';
+  $('#pickGrid').innerHTML = list.map(t=>card(t,best)).join('');
+}
+
+function renderFav() {
+  const list = fav.map(id=>T.find(t=>t.id===id)).filter(Boolean);
+  $('#favN').hidden = !list.length; $('#favN').textContent = list.length;
+  cmpSel = cmpSel.filter(id=>fav.includes(id));
+  $('#cmpBtn').disabled = cmpSel.length < 2;
+  $('#cmpBtn').textContent = cmpSel.length >= 2 ? `Сравнить ${cmpSel.length}` : 'Сравнить';
+  $('#sendFav').disabled = !list.length;
+  $('#favList').innerHTML = list.length ? list.map(t=>`<div class="frow">
+      <button class="open" data-id="${t.id}" aria-label="Открыть ${esc(t.name)}"><img src="${t.thumb}" alt=""></button>
+      <div><div class="nm">${esc(t.name)}</div><div class="tp">${kind(t)}</div><div class="tp">${t.pricesPending ? 'Цена уточняется' : 'от '+fmt(minPrice(t))}</div>
+        <button class="ghost" data-fav="${t.id}">Убрать</button></div>
+      <button class="check" data-cmp="${t.id}" aria-pressed="${cmpSel.includes(t.id)}" aria-label="Выбрать для сравнения: ${esc(t.name)}"></button>
+    </div>`).join('')
+    : `<div class="empty">Здесь пока пусто. Нажмите на сердечко у ёлки — и она появится здесь.<br><button class="btn alt" data-goto="cat">Открыть каталог</button></div>`;
+}
+
+function toggleFav(id) {
+  fav = fav.includes(id) ? fav.filter(x=>x!==id) : fav.concat(id);
+  try { localStorage.setItem('dt_fav', JSON.stringify(fav)); } catch (e) {}
+  document.querySelectorAll(`[data-fav="${id}"]`).forEach(b=>b.setAttribute('aria-pressed', fav.includes(id)));
+  toast(fav.includes(id) ? 'Добавлено в избранное' : 'Убрано из избранного'); haptic();
+  renderFav();
+}
+
+let sheetOpen = false, lastFocus = null;
+function showSheet(html) {
+  lastFocus = document.activeElement;
+  $('#panel').innerHTML = html; $('#panel').scrollTop = 0;
+  const s = $('#sheet'); s.classList.add('open'); $('#panel').scrollTop = 0; requestAnimationFrame(()=>requestAnimationFrame(()=>s.classList.add('show')));
+  document.body.style.overflow = 'hidden'; sheetOpen = true;
+  if (inTG) TG.BackButton.show();
+  setTimeout(()=>{ const c = $('#panel .close'); c && c.focus({preventScroll:true}); }, 60);
+}
+function closeSheet() {
+  const s = $('#sheet'); s.classList.remove('show');
+  setTimeout(()=>{ s.classList.remove('open'); $('#panel').innerHTML=''; }, 300);
+  document.body.style.overflow = ''; sheetOpen = false;
+  if (inTG) TG.BackButton.hide();
+  lastFocus && lastFocus.focus && lastFocus.focus({preventScroll:true});
+}
+if (inTG) TG.BackButton.onClick(closeSheet);
+document.addEventListener('keydown', e => { if (e.key==='Escape' && sheetOpen) closeSheet(); });
+
+function openTree(id, h) {
+  const t = T.find(x=>x.id===id); if (!t) return;
+  let sel = h || (t.prices[1] || t.prices[0] || [])[0];
+  showSheet(`
+    <button class="close" data-close aria-label="Закрыть">×</button>
+    <div class="gal" id="gal">${t.photos.map((p,i)=>`<img src="${p}" alt="${esc(t.name)}, фото ${i+1}" ${i?'loading="lazy"':''}>`).join('')}</div>
+    <div class="dots" id="dots">${t.photos.length>1 ? t.photos.map((_,i)=>`<b class="${i?'':'on'}"></b>`).join('') : ''}</div>
+    <div class="body">
+      <h2 id="sheetTitle">${esc(t.name)}</h2>
+      <div class="kind">${kind(t)}${t.hit ? ', хит продаж' : ''}</div>
+      ${t.sub ? `<div class="sub">${esc(t.sub)}</div>` : ''}
+      ${t.desc.map(p=>`<p>${esc(p)}</p>`).join('')}
+      ${t.feats.length ? `<h3>Особенности</h3><ul class="feats">${t.feats.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>` : ''}
+      <h3>Высота и цена</h3>
+      ${t.pricesPending ? '<p>Цены на эту модель скоро появятся. Менеджер подскажет актуальную стоимость.</p>'
+        : `<div class="heights" role="group" aria-label="Высота">${t.prices.map(p=>`<button class="h" data-hsel="${p[0]}" aria-pressed="${p[0]===sel}">${p[0]} м</button>`).join('')}</div>
+           <div class="price" id="price" aria-live="polite"></div>`}
+      <div class="links">
+        <button class="ghost" data-link="${t.post}">Пост в канале</button>
+        ${t.video ? `<button class="ghost" data-link="${t.video}">Видеообзор</button>` : ''}
+      </div>
+    </div>
+    <div class="bar">
+      <button class="sq" data-fav="${t.id}" aria-pressed="${fav.includes(t.id)}" aria-label="Избранное">${heart}</button>
+      <button class="cta" id="order"></button>
+    </div>`);
+  const upd = () => {
+    const p = priceAt(t, sel);
+    if ($('#price') && p) $('#price').innerHTML = `${fmt(p)} <small>за ${sel} м</small>`;
+    $('#order').textContent = t.pricesPending ? 'Узнать цену у менеджера' : `Заказать ${sel} м`;
+  };
+  upd();
+  $('#panel').querySelectorAll('[data-hsel]').forEach(b => b.onclick = () => {
+    sel = b.dataset.hsel; $('#panel').querySelectorAll('[data-hsel]').forEach(x=>x.setAttribute('aria-pressed', x===b)); upd(); haptic();
+  });
+  $('#order').onclick = () => toManager(t.pricesPending
+    ? `Здравствуйте! Интересует ёлка «${t.name}» (${kindLow(t)}). Подскажите, пожалуйста, цену.`
+    : `Здравствуйте! Хочу заказать ёлку «${t.name}» (${kindLow(t)}), высота ${sel} м — ${fmt(priceAt(t,sel))}.`);
+  const gal = $('#gal'), dots = [...document.querySelectorAll('#dots b')];
+  gal.addEventListener('scroll', () => { const i = Math.round(gal.scrollLeft/gal.clientWidth); dots.forEach((d,k)=>d.classList.toggle('on', k===i)); }, {passive:true});
+}
+
+function openCompare() {
+  const list = cmpSel.map(id=>T.find(t=>t.id===id));
+  const heights = [...new Set(list.flatMap(t=>t.prices.map(p=>p[0])))].sort((a,b)=>H(a)-H(b));
+  const rows = heights.map(h => {
+    const vals = list.map(t=>priceAt(t,h)); const min = Math.min(...vals.filter(Boolean));
+    return `<tr><th>${h} м</th>${vals.map(v=>`<td class="${v===min && vals.filter(Boolean).length>1 ? 'best' : ''}">${v ? fmt(v) : '—'}</td>`).join('')}</tr>`;
+  }).join('');
+  showSheet(`<button class="close" data-close aria-label="Закрыть">×</button>
+    <div class="body" style="padding-top:28px">
+      <h2 id="sheetTitle">Сравнение</h2>
+      <p>Лучшая цена на каждую высоту отмечена зелёным.</p>
+      <div class="cmp"><table>
+        <tr><th></th>${list.map(t=>`<td><button class="open" data-id="${t.id}" style="width:100%;text-align:left"><img src="${t.thumb}" alt=""><div class="nm">${esc(t.name)}</div></button></td>`).join('')}</tr>
+        <tr><th>Тип</th>${list.map(t=>`<td>${kind(t)}</td>`).join('')}</tr>
+        ${rows}
+        <tr><th>Особен­ности</th>${list.map(t=>`<td>${t.feats.length ? t.feats.map(esc).join('<br><br>') : '—'}</td>`).join('')}</tr>
+      </table></div>
+    </div>
+    <div class="bar"><button class="cta" id="askCmp">Спросить менеджера про эти ёлки</button></div>`);
+  $('#askCmp').onclick = () => toManager(`Здравствуйте! Выбираю между ёлками: ${list.map(t=>`«${t.name}» (${kindLow(t)})`).join(', ')}. Помогите, пожалуйста, с выбором.`);
+}
+
+function go(v) {
+  ['cat','pick','fav'].forEach(x => $('#v-'+x).hidden = x!==v);
+  document.querySelectorAll('.tab').forEach(b => b.dataset.v===v ? b.setAttribute('aria-current','page') : b.removeAttribute('aria-current'));
+  if (v==='pick') renderPick();
+  if (v==='fav') renderFav();
+  window.scrollTo({top:0});
+  history.replaceState(null, '', v==='cat' ? location.pathname + location.search : '#'+v);
+}
+
+document.addEventListener('click', e => {
+  const el = e.target.closest('button,[data-close]'); if (!el) return;
+  const d = el.dataset;
+  if (d.close !== undefined) return closeSheet();
+  if (d.fav) return toggleFav(d.fav);
+  if (d.id) { if (sheetOpen) { closeSheet(); setTimeout(()=>openTree(d.id, d.h), 320); } else openTree(d.id, d.h); return; }
+  if (d.sec) { state.sec = state.sec===d.sec ? null : d.sec; renderSecs(); renderCat(); haptic(); return; }
+  if (d.v) return go(d.v);
+  if (d.goto) return go(d.goto);
+  if (d.link) return openLink(d.link);
+  if (d.pt !== undefined) { state.pickType = d.pt || null; renderPick(); haptic(); return; }
+  if (d.cmp) {
+    if (cmpSel.includes(d.cmp)) cmpSel = cmpSel.filter(x=>x!==d.cmp);
+    else if (cmpSel.length >= 3) return toast('Сравнить можно до трёх ёлок');
+    else cmpSel.push(d.cmp);
+    haptic(); return renderFav();
+  }
+  if (el.id==='f-hit') { state.hit = !state.hit; el.setAttribute('aria-pressed', state.hit); return renderCat(); }
+  if (el.id==='f-sort') { state.cheap = !state.cheap; el.setAttribute('aria-pressed', state.cheap); return renderCat(); }
+  if (el.id==='reset') { Object.assign(state, {sec:null, q:'', hit:false}); $('#q').value=''; $('#f-hit').setAttribute('aria-pressed', false); renderSecs(); return renderCat(); }
+  if (el.id==='cmpBtn') return openCompare();
+  if (el.id==='sendFav') {
+    const list = fav.map(id=>T.find(t=>t.id===id)).filter(Boolean);
+    return toManager(`Здравствуйте! Мне понравились ёлки:\n${list.map(t=>`• «${t.name}» (${kindLow(t)})`).join('\n')}\nПодскажите, пожалуйста, по высоте и наличию.`);
+  }
+});
+$('#q').addEventListener('input', e => { state.q = e.target.value.trim().toLowerCase(); renderCat(); });
+$('#ceilR').addEventListener('input', e => { state.ceil = +e.target.value; renderPick(); });
+
+fetch('data.json').then(r=>r.json()).then(d => {
+  D = d; T = d.trees;
+  renderSecs(); renderCat(); renderFav();
+  const v = location.hash.slice(1); if (v==='pick' || v==='fav') go(v);
+  const deep = new URLSearchParams(location.search).get('tree') || (inTG && TG.initDataUnsafe && TG.initDataUnsafe.start_param);
+  if (deep && T.find(t=>t.id===deep)) openTree(deep);
+});
+</script>
+</body>
+</html>
